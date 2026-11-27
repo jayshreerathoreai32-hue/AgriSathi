@@ -117,7 +117,46 @@ class VisionService:
             "immediate_actions": [
                 "Foliar spray of Azoxystrobin 18.2% + Difenoconazole 11.4% SC @ 1.0 ml/L or Pyraclostrobin 20% WG @ 1.0 g/L.",
                 "Alternatively apply Carbendazim 12% + Mancozeb 63% WP @ 2.5 g/L with agricultural spreader.",
-                "Ensure thorough coverage of both upper and l        "soybean_target_spot": {
+                "Ensure thorough coverage of both upper and lower leaf surfaces."
+            ],
+            "immediate_actions_hi": [
+                "एजॉक्सीस्ट्रोबिन 18.2% + डाइफेनोकोनाजोल 11.4% SC (1 मिली/लीटर) या पायराक्लोस्ट्रोबिन 20% WG (1 ग्राम/लीटर) का छिड़काव करें।",
+                "या कार्बेन्डाजिम 12% + मैंकोजेब 63% WP (2.5 ग्राम/लीटर) का प्रयोग करें।",
+                "स्प्रे करते समय पत्तियों के दोनों तरफ अच्छी तरह घोल पहुंचाएं।"
+            ],
+            "prevention": [
+                "Treat seed before sowing with Carboxin + Thiram @ 2.5 g/kg seed.",
+                "Adopt 2-year crop rotation with non-legume crops (Maize, Sorghum).",
+                "Deep summer ploughing to bury fungal residue."
+            ],
+            "prevention_hi": [
+                "बुवाई पूर्व बीज उपचार कार्बोक्सिन + थीरम (2.5 ग्राम/किग्रा) से करें।",
+                "मक्का या ज्वार के साथ 2-वर्षीय फसल चक्र अपनाएं।",
+                "ग्रीष्मकालीन गहरी जुताई करें ताकि जमीन में दबे बीजाणु नष्ट हों।"
+            ],
+            "monitoring": [
+                "Check top foliage during flowering and pod development stages (R1 to R4).",
+                "Monitor lesion count per trifoliate leaf."
+            ],
+            "monitoring_hi": [
+                "फूल आने और फलियां बनने की अवस्था में ऊपरी पत्तियों की निरंतर जांच करें।"
+            ],
+            "warnings": [
+                "Do not use seed from frogeye-infected fields for next season sowing as Cercospora sojina is seed-transmitted."
+            ],
+            "warnings_hi": [
+                "संक्रमित खेत से प्राप्त बीज का उपयोग अगली बुवाई के लिए कभी न करें क्योंकि यह रोग बीज जनित है।"
+            ],
+            "sources": [
+                {
+                    "title": "Management of Frogeye Leaf Spot in Soybean",
+                    "organization": "ICAR - Indian Institute of Soybean Research (IISR), Indore",
+                    "url": "https://iisrindore.icar.gov.in"
+                }
+            ]
+        },
+
+        "soybean_target_spot": {
             "crop": "Soybean",
             "crop_hi": "सोयाबीन",
             "possible_disease": "Target Spot & Leaf Blight (Corynespora cassiicola)",
@@ -229,10 +268,12 @@ class VisionService:
                 "प्रमाणित व उपचारित बीज ही बोएं।"
             ],
             "monitoring": [
-                "Monitor lower leaves right from early vegetative stage through flowering."
+                "Monitor lower leaves right from early vegetative stage through flowering.",
+                "Monitor for whitefly or aphid spread."
             ],
             "monitoring_hi": [
-                "वानस्पतिक अवस्था से ही निचली पत्तियों पर पीले घेरे वाले धब्बों पर नजर रखें।"
+                "वानस्पतिक अवस्था से ही निचली पत्तियों पर पीले घेरे वाले धब्बों पर नजर रखें।",
+                "रस चूसक कीटों (सफेद मक्खी, माहू) के प्रकोप पर नजर रखें।"
             ],
             "warnings": [
                 "Do not mistake early yellowing for natural crop maturity; rain splash quickly carries spores to upper pods.",
@@ -243,86 +284,6 @@ class VisionService:
                 "निचली पीली पत्तियों के सूखने पर इसे केवल 'साधारण पत्ती पकना' समझकर अनदेखा न करें, बारिश की फुहारों से यह रोग ऊपर की फलियों तक चढ़ता है।",
                 "खेत में पानी भरने न दें; जलभराव इस फंगस के बीजाणुओं को 5 गुना तेजी से फैलाता है।",
                 "फसल कटाई के बाद डंठल और पत्तियां खेत में खुले न छोड़ें, गहरी जुताई से दबाएं।"
-            ],
-            "sources": [
-                {
-                    "title": "Soybean Septoria Brown Spot Advisory",
-                    "organization": "ICAR - Indian Institute of Soybean Research (IISR), Indore",
-                    "url": "https://iisrindore.icar.gov.in"
-                }
-            ]
-        },�यां गीली न रहें।"
-            ],
-            "prevention": [
-                "Crop rotation with maize or sorghum to reduce soil fungal inoculum.",
-                "Seed treatment with Trichoderma viride @ 5 g/kg seed."
-            ],
-            "prevention_hi": [
-                "मक्का या ज्वार के साथ फसल चक्र अपनाएं।",
-                "ट्राइकोडर्मा विरिडी (5 ग्राम/किग्रा) से बीज उपचार करें।"
-            ],
-            "monitoring": [
-                "Inspect lower canopy foliage after continuous 24-48 hours of rainy weather."
-            ],
-            "monitoring_hi": [
-                "लगातार बारिश के बाद निचली पत्तियों में धब्बों के फैलाव की जांच करें।"
-            ],
-            "warnings": [
-                "Target spot can cause rapid defoliation during hot humid monsoon breaks if untreated."
-            ],
-            "sources": [
-                {
-                    "title": "Foliar Blights and Target Spot Diagnostic Guide",
-                    "organization": "ICAR - Indian Institute of Soybean Research (IISR)",
-                    "url": "https://iisrindore.icar.gov.in"
-                }
-            ]
-        },
-
-        "soybean_septoria_brown_spot": {
-            "crop": "Soybean",
-            "crop_hi": "सोयाबीन",
-            "possible_disease": "Septoria Brown Spot (Septoria glycines)",
-            "disease_name_hi": "सेप्टोरिया भूरा धब्बा रोग (ब्राउन स्पॉट)",
-            "confidence": 0.94,
-            "severity": "Moderate",
-            "observed_symptoms": [
-                "Numerous small dark brown to black specks across leaf blade",
-                "Prominent irregular bright yellow chlorotic halos enclosing each dark spot",
-                "Extensive leaf chlorosis and premature yellowing of lower and middle leaves"
-            ],
-            "evidence_reason": "Profuse small dark necrotic flecks surrounded by pronounced bright yellow chlorosis halos, characteristic of Septoria glycines foliar infection.",
-            "differential_diagnosis": [
-                {"disease": "Septoria Brown Spot (Septoria glycines)", "disease_hi": "सेप्टोरिया ब्राउन स्पॉट", "probability": 82},
-                {"disease": "Bacterial Pustule (Xanthomonas)", "disease_hi": "जीवाणु पुस्ट्यूल", "probability": 12},
-                {"disease": "Soybean Rust (Phakopsora)", "disease_hi": "सोयाबीन रस्ट", "probability": 6}
-            ],
-            "immediate_actions": [
-                "Foliar spray of Mancozeb 75% WP @ 2.5 g/L or Tebuconazole 10% + Sulphur 65% WG @ 2.5 g/L.",
-                "Spray 1% Potassium Nitrate (13:0:45) @ 10 g/L to boost foliage vigor and nutrient balance.",
-                "Ensure field drains well after heavy monsoon showers."
-            ],
-            "immediate_actions_hi": [
-                "मैंकोजेब 75% WP (2.5 ग्राम/लीटर) या टेबुकोनाजोल + सल्फर (2.5 ग्राम/लीटर) का छिड़काव करें।",
-                "पत्तियों की ताकत बढ़ाने के लिए पोटेशियम नाइट्रेट (13:0:45) 10 ग्राम/लीटर का छिड़काव करें।",
-                "भारी बारिश के बाद खेत में पानी की समुचित निकासी रखें।"
-            ],
-            "prevention": [
-                "Incorporate crop residues deeply immediately after harvest.",
-                "Rotate with cereal crops; avoid back-to-back soybean on the same land."
-            ],
-            "prevention_hi": [
-                "कटाई के तुरंत बाद फसल अवशेषों को मिट्टी में गहराई से दबाएं।",
-                "लगातार सोयाबीन न लगाएं, अनाज वाली फसलों के साथ फेरबदल करें।"
-            ],
-            "monitoring": [
-                "Monitor lower leaves right from early vegetative stage through flowering."
-            ],
-            "monitoring_hi": [
-                "वानस्पतिक अवस्था से ही निचली पत्तियों पर पीले घेरे वाले धब्बों पर नजर रखें।"
-            ],
-            "warnings": [
-                "Disease ascends from bottom to top canopy with rain splash; spray early before upper leaves are colonized."
             ],
             "sources": [
                 {
@@ -779,6 +740,61 @@ class VisionService:
                     "url": "https://iari.res.in"
                 }
             ]
+        },
+
+        # -- NOT A PLANT LEAF -- special rejection profile --
+        "not_a_leaf": {
+            "crop": "Unknown",
+            "crop_hi": "अज्ञात",
+            "possible_disease": "Not a Plant Leaf",
+            "disease_name_hi": "पत्ती नहीं पहचानी गई",
+            "confidence": 0.0,
+            "severity": "None",
+            "observed_symptoms": [
+                "The uploaded image does not appear to contain a plant leaf.",
+                "AgriSathi can only analyze crop leaf photos for disease detection.",
+                "Please upload a clear, close-up photo of an affected crop leaf."
+            ],
+            "symptoms_hi": [
+                "अपलोड की गई तस्वीर में पौधे की पत्ती नहीं दिखती।",
+                "एग्रीसाथी केवल फसल की पत्ती की तस्वीर से रोग की पहचान कर सकता है।",
+                "कृपया प्रभावित पत्ती की स्पष्ट और करीबी फोटो अपलोड करें।"
+            ],
+            "evidence_reason": (
+                "Image analysis indicates this photo does not contain plant leaf tissue. "
+                "The color and texture patterns do not match any known crop leaf profile."
+            ),
+            "evidence_reason_hi": "तस्वीर की रंग और बनावट किसी भी पत्ती से मेल नहीं खाती।",
+            "differential_diagnosis": [],
+            "immediate_actions": [
+                "Please photograph the affected leaf directly - hold the camera 15-20 cm from the leaf.",
+                "Ensure the leaf fills most of the frame.",
+                "Capture in natural daylight without flash."
+            ],
+            "immediate_actions_hi": [
+                "पत्ती को सीधे कैमरे से 15-20 सेमी दूर से फोटो लें।",
+                "पत्ती को फोटो के अधिकांश हिस्से में होना चाहिए।",
+                "प्राकृतिक रोशनी में फोटो लें, फ्लैश का उपयोग न करें।"
+            ],
+            "prevention": [],
+            "prevention_hi": [],
+            "monitoring": [],
+            "monitoring_hi": [],
+            "warnings": [
+                "Only crop leaf images can be analyzed. "
+                "Photos of soil, equipment, people, or sky cannot be diagnosed."
+            ],
+            "warnings_hi": [
+                "केवल पत्तियों की तस्वीरें विश्लेषण की जा सकती हैं। "
+                "मिट्टी, उपकरण, लोगों या आकाश की तस्वीरें नहीं।"
+            ],
+            "sources": [
+                {
+                    "title": "AgriSathi User Guide",
+                    "organization": "AgriSathi",
+                    "url": "#"
+                }
+            ]
         }
     }
 
@@ -793,6 +809,62 @@ class VisionService:
         "case_soybean_target": DISEASE_PROFILES["soybean_target_spot"],
         "case_soybean_septoria": DISEASE_PROFILES["soybean_septoria_brown_spot"],
     }
+
+    def _is_plant_leaf(self, image_bytes: bytes) -> dict:
+        """
+        Robust HSV foliage & chlorosis analysis to check if the image is a plant leaf.
+        Distinguishes vegetation (Hue 40°-165°) from skin tones, sky, earth, buildings, and random objects.
+        Returns dict with keys: is_leaf (bool), foliage_ratio (float), reason, reason_hi.
+        """
+        try:
+            im = Image.open(io.BytesIO(image_bytes)).convert("RGB").resize((128, 128))
+            arr = np.array(im, dtype=np.float32) / 255.0
+            r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+
+            maxc = np.maximum(np.maximum(r, g), b)
+            minc = np.minimum(np.minimum(r, g), b)
+            deltac = maxc - minc + 1e-6
+
+            # Compute HSV Hue in degrees [0, 360]
+            h = np.zeros_like(r)
+            mask_r = (maxc == r)
+            mask_g = (maxc == g) & ~mask_r
+            mask_b = (maxc == b) & ~mask_r & ~mask_g
+
+            h[mask_r] = ((g[mask_r] - b[mask_r]) / deltac[mask_r]) % 6
+            h[mask_g] = ((b[mask_g] - r[mask_g]) / deltac[mask_g]) + 2
+            h[mask_b] = ((r[mask_b] - g[mask_b]) / deltac[mask_b]) + 4
+            h = h * 60.0
+            sat = np.where(maxc > 0, deltac / maxc, 0)
+
+            # Plant vegetation hue range: 40° (yellow/chlorosis) to 165° (deep green)
+            # with sufficient saturation and brightness
+            foliage_mask = (h >= 40.0) & (h <= 165.0) & (sat > 0.12) & (maxc > 0.12)
+            foliage_ratio = float(foliage_mask.mean())
+
+            # Powdery mildew check: white/gray powder with at least minimal plant context
+            lum = 0.299 * r + 0.587 * g + 0.114 * b
+            powder_mask = (lum > 0.55) & (sat < 0.25)
+            powder_ratio = float(powder_mask.mean())
+
+            # An image is a plant leaf if foliage is >= 6% or powder >= 20% with >= 2.5% foliage
+            is_leaf = (foliage_ratio >= 0.06) or (powder_ratio >= 0.20 and foliage_ratio >= 0.025)
+
+            return {
+                "is_leaf": is_leaf,
+                "foliage_ratio": round(foliage_ratio, 3),
+                "reason": (
+                    "No significant plant leaf foliage detected in the image."
+                    if not is_leaf else "Plant leaf tissue detected."
+                ),
+                "reason_hi": (
+                    "तस्वीर में पौधे की पत्ती नहीं दिखती। कृपया प्रभावित पत्ती की स्पष्ट फोटो लें।"
+                    if not is_leaf else "पत्ती का ऊतक पाया गया।"
+                ),
+            }
+        except Exception:
+            # Fail-open: if check errors unexpectedly, don't block
+            return {"is_leaf": True, "foliage_ratio": 0.5, "reason": "", "reason_hi": ""}
 
     def check_image_quality(self, image_bytes: bytes) -> Dict[str, Any]:
         """
@@ -813,11 +885,20 @@ class VisionService:
             std_dev = stat.stddev[0]
             blur_ok = std_dev > 8.0
 
-            is_valid = resolution_ok and brightness_ok and blur_ok
+            # Plant leaf tissue detection
+            leaf_check = self._is_plant_leaf(image_bytes)
+            leaf_ok = leaf_check.get("is_leaf", True)
+
+            is_valid = resolution_ok and brightness_ok and blur_ok and leaf_ok
 
             suggestions = []
             suggestions_hi = []
 
+            if not leaf_ok:
+                suggestions.append("The uploaded image does not appear to contain a plant leaf.")
+                suggestions.append("Please hold the camera 15-20 cm away from an affected crop leaf.")
+                suggestions_hi.append("अपलोड की गई तस्वीर में पौधे की पत्ती नहीं दिखती।")
+                suggestions_hi.append("कृपया प्रभावित फसल की पत्ती से 15-20 सेमी दूर रखकर फोटो लें।")
             if not resolution_ok:
                 suggestions.append("Image resolution is too low. Move camera closer to the affected leaf.")
                 suggestions_hi.append("तस्वीर का रिज़ॉल्यूशन कम है। कैमरे को पत्ती के और करीब लाएं।")
@@ -832,10 +913,20 @@ class VisionService:
                 suggestions.append("Image appears blurred. Keep hands steady or rest the phone while shooting.")
                 suggestions_hi.append("तस्वीर धुंधली है। हाथ स्थिर रखकर स्पष्ट फोटो लें।")
 
+            if not leaf_ok:
+                message = "No crop leaf detected in this photo. Please upload a clear photo of an affected leaf."
+                message_hi = "तस्वीर में फसल की पत्ती नहीं पहचानी गई। कृपया प्रभावित पत्ती की स्पष्ट फोटो अपलोड करें।"
+            elif is_valid:
+                message = "Image quality is good for AI diagnosis."
+                message_hi = "एआई निदान के लिए तस्वीर की गुणवत्ता अच्छी है।"
+            else:
+                message = "The image is not clear enough for reliable analysis."
+                message_hi = "सटीक विश्लेषण के लिए तस्वीर पर्याप्त स्पष्ट नहीं है।"
+
             return {
                 "is_valid": is_valid,
-                "message": "Image quality is good for AI diagnosis." if is_valid else "The image is not clear enough for reliable analysis.",
-                "message_hi": "एआई निदान के लिए तस्वीर की गुणवत्ता अच्छी है।" if is_valid else "सटीक विश्लेषण के लिए तस्वीर पर्याप्त स्पष्ट नहीं है।",
+                "message": message,
+                "message_hi": message_hi,
                 "resolution_ok": resolution_ok,
                 "brightness_ok": brightness_ok,
                 "blur_ok": blur_ok,
@@ -957,6 +1048,11 @@ class VisionService:
                     return matched
         except Exception:
             pass
+
+        # 1.75. Gate: reject non-leaf images before expensive CV analysis
+        leaf_check = self._is_plant_leaf(image_bytes)
+        if not leaf_check["is_leaf"]:
+            return dict(self.DISEASE_PROFILES["not_a_leaf"])
 
         # 2. Extract CV color and pathology morphology features using PIL + NumPy
         im = Image.open(io.BytesIO(image_bytes)).convert("RGB").resize((128, 128))

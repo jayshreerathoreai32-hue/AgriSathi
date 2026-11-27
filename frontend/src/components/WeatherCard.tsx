@@ -17,9 +17,17 @@ export const WeatherCard: React.FC<Props> = ({ weather, compact = false }) => {
       {/* Top Header */}
       <div className="flex items-center justify-between mb-4">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-forest-600 block">
-            {t('weatherCardTitle')}
-          </span>
+          <div className="flex items-center gap-1.5">
+            <span className="text-xs font-semibold uppercase tracking-wider text-forest-600 block">
+              {t('weatherCardTitle')}
+            </span>
+            {weather.is_live && (
+              <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wide bg-emerald-50 text-emerald-800 border border-emerald-200 px-1.5 py-0.5 rounded-full">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                Live
+              </span>
+            )}
+          </div>
           <h4 className="font-display font-bold text-lg text-forest-900">
             {weather.location}
           </h4>

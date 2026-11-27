@@ -69,6 +69,126 @@ function getAllLocalDiagnoses(): Diagnosis[] {
   }
 }
 
+function getSmartOfflineAssistantReply(text: string, language: string, sessionId: number): ChatMessage {
+  const q = text.toLowerCase();
+  let replyText = '';
+  let title = 'ICAR Crop Advisory Guidelines';
+  let url = 'https://icar.org.in';
+  let followups: string[] = [];
+
+  if (q.includes('chilli') || q.includes('pepper') || q.includes('mirch') || q.includes('मिर्च') || q.includes('मरोड़')) {
+    title = 'Chilli Leaf Curl & Pest Advisory';
+    url = 'https://iihr.res.in';
+    if (language === 'hi') {
+      replyText = '🌶️ **मिर्च में पत्ती मरोड़ एवं कीट नियंत्रण (ICAR-IIHR सलाह):**\n\n• **पत्तियां ऊपर मुड़ना:** थ्रिप्स और सफेद मक्खी के कारण होता है। डायफेंथियूरॉन 50% WP @ 1.2 ग्राम/लीटर का छिड़काव करें।\n• **पत्तियां नीचे मुड़ना:** माइट्स (मकड़ी) के कारण होता है। स्पाइरोमेसिफेन 22.9% SC @ 1.0 मिली/लीटर स्प्रे करें।\n• जैविक उपाय के रूप में नीम का तेल @ 3 मिली/लीटर और पीले चिपचिपे कार्ड लगाएं।';
+      followups = ['नीम तेल का स्प्रे कैसे करें?', 'सफेद मक्खी को कैसे रोकें?'];
+    } else {
+      replyText = '🌶️ **Chilli Leaf Curl & Pest Management (ICAR-IIHR Advisory):**\n\n• **Upward curling:** Caused by thrips and whiteflies transmitting leaf curl virus. Spray Diafenthiuron 50% WP @ 1.2 g/L.\n• **Downward curling:** Caused by mites. Spray Spiromesifen 22.9% SC @ 1.0 ml/L.\n• Install yellow sticky traps and spray Neem oil 10,000 ppm @ 3 ml/L for organic suppression.';
+      followups = ['What is Neem oil dosage?', 'How to control whiteflies?'];
+    }
+  } else if (q.includes('cotton') || q.includes('kapas') || q.includes('कपास') || q.includes('bollworm') || q.includes('सुंडी')) {
+    title = 'Cotton Pink Bollworm Management';
+    url = 'https://cicr.icar.gov.in';
+    if (language === 'hi') {
+      replyText = '🌿 **कपास में गुलाबी सुंडी नियंत्रण (ICAR-CICR सलाह):**\n\n• शुरुआती प्रकोप पर इमामेक्टिन बेंजोएट 5% SG @ 0.5 ग्राम/लीटर (100 ग्राम/एकड़) का छिड़काव करें।\n• गंभीर संक्रमण पर क्लोरैंट्रानिलिप्रोल 18.5% SC @ 0.3 मिली/लीटर का छिड़काव करें।\n• प्रति एकड़ 5-8 फेरोमोन ट्रैप लगाएं और अत्यधिक यूरिया देने से बचें।';
+      followups = ['फेरोमोन ट्रैप कैसे लगाएं?', 'कपास में यूरिया की सही मात्रा?'];
+    } else {
+      replyText = '🌿 **Cotton Pink Bollworm Management (ICAR-CICR Advisory):**\n\n• At first sign of rosette flowers, spray Emamectin Benzoate 5% SG @ 0.5 g/L (100 g/acre).\n• For heavy boll attack, apply Chlorantraniliprole 18.5% SC @ 0.3 ml/L.\n• Install 5–8 pheromone traps per acre to track moth emergence.';
+      followups = ['How many pheromone traps per acre?', 'When to spray Emamectin Benzoate?'];
+    }
+  } else if (q.includes('rice') || q.includes('paddy') || q.includes('dhan') || q.includes('धान') || q.includes('blast') || q.includes('झोंका')) {
+    title = 'Rice Blast Disease Advisory';
+    url = 'https://icar-nrri.in';
+    if (language === 'hi') {
+      replyText = '🌾 **धान में झोंका (Blast) रोग नियंत्रण (ICAR-NRRI सलाह):**\n\n• पत्ती पर नाव जैसे भूरे धब्बे दिखने पर ट्राइसाइक्लाजोल 75% WP @ 0.6 ग्राम/लीटर (120 ग्राम/एकड़) का छिड़काव करें।\n• बालियां निकलते समय एज़ोक्सीस्ट्रोबिन + डाइफेनोकोनाजोल @ 1 मिली/लीटर स्प्रे करें।\n• रोग दिखते ही यूरिया का छिड़काव रोक दें और खेत में 2-3 इंच पानी बनाए रखें।';
+      followups = ['ट्राइसाइक्लाजोल कब दोहराएं?', 'क्या झोंका रोग में यूरिया डाल सकते हैं?'];
+    } else {
+      replyText = '🌾 **Rice Blast Disease Management (ICAR-NRRI Advisory):**\n\n• At appearance of spindle-shaped lesions, spray Tricyclazole 75% WP @ 0.6 g/L (120 g/acre).\n• At panicle emergence, apply Azoxystrobin + Difenoconazole @ 1.0 ml/L to prevent neck blast.\n• Immediately pause top-dressing urea and maintain 3–5 cm water depth.';
+      followups = ['Can I spray urea during blast infection?', 'How to prevent neck blast?'];
+    }
+  } else if (q.includes('wheat') || q.includes('gehun') || q.includes('गेहूं') || q.includes('rust') || q.includes('रतुआ')) {
+    title = 'Wheat Stripe Rust Management';
+    url = 'https://iiwbr.icar.gov.in';
+    if (language === 'hi') {
+      replyText = '🌾 **गेहूं में पीला रतुआ नियंत्रण (ICAR-IIWBR सलाह):**\n\n• पत्तियों पर पीली धारियां या हल्दी जैसा पाउडर दिखने पर प्रोपिकोनाजोल 25% EC @ 1.0 मिली/लीटर या टेबुकोनाजोल @ 1.0 मिली/लीटर का छिड़काव करें।\n• यदि कोहरा और बादल बने रहें तो 15 दिन बाद दूसरा छिड़काव करें।';
+      followups = ['गेहूं में पहली सिंचाई कब करें?', 'खरपतवार नियंत्रण कैसे करें?'];
+    } else {
+      replyText = '🌾 **Wheat Yellow Rust Management (ICAR-IIWBR Advisory):**\n\n• Spray Propiconazole 25% EC @ 1.0 ml/L (200 ml/acre) at first sign of yellow pustules.\n• Repeat spray after 15 days if cool, foggy weather persists.';
+      followups = ['When to irrigate wheat?', 'How to manage Phalaris minor?'];
+    }
+  } else if (q.includes('fertilizer') || q.includes('urea') || q.includes('dap') || q.includes('npk') || q.includes('खाद') || q.includes('उर्वरक')) {
+    title = 'Integrated Nutrient Management Guidelines';
+    url = 'https://iari.res.in';
+    if (language === 'hi') {
+      replyText = '🧪 **संतुलित खाद एवं पोषण प्रबंधन (ICAR-IARI सलाह):**\n\n• **बुवाई के समय:** संपूर्ण डीएपी, पोटाश और 1/3 यूरिया खेत में डालें।\n• **यूरिया का विभाजन:** बाकी यूरिया को दो बार में दें—शाखाएं बनते समय और फूल आने से पहले।\n• **पर्णीय पोषण:** वानस्पतिक बढ़वार में 19:19:19 घुलनशील खाद @ 5 ग्राम/लीटर का स्प्रे करें।';
+      followups = ['डीएपी और यूरिया का सही अनुपात?', 'एनपीके 19:19:19 का स्प्रे कब करें?'];
+    } else {
+      replyText = '🧪 **Balanced Crop Nutrition Protocol (ICAR-IARI Advisory):**\n\n• **At Sowing (Basal):** Apply full DAP, Potash, and 1/3rd Urea below seed row.\n• **Split Nitrogen:** Top-dress remaining 2/3rd Urea in two splits (vegetative & pre-flowering).\n• **Foliar Spray:** Apply water-soluble NPK 19:19:19 @ 5.0 g/L for quick green vigor.';
+      followups = ['What is the correct ratio of DAP to urea?', 'When to apply NPK 19:19:19?'];
+    }
+  } else if (q.includes('rain') || q.includes('monsoon') || q.includes('barish') || q.includes('बारिश') || q.includes('मौसम')) {
+    title = 'Post-Monsoon Disease Risk Management';
+    url = 'https://icar.org.in';
+    if (language === 'hi') {
+      replyText = '🌧️ **भारी बारिश के बाद फसल सुरक्षा (ICAR मौसम सलाह):**\n\n• सबसे पहले मेड़ों की नालियां खोलकर खेत से रुका हुआ पानी निकालें।\n• पत्तियां सूखते ही सुरक्षात्मक स्प्रे के रूप में कॉपर ऑक्सीक्लोराइड @ 2.5 ग्राम/लीटर या मैंकोजेब @ 2.0 ग्राम/लीटर का छिड़काव करें।\n• जब तक मिट्टी से नमी कम न हो जाए, यूरिया न डालें।';
+      followups = ['बारिश के बाद कौन सा फफूंदनाशी डालें?', 'जड़ सड़न से कैसे बचाएं?'];
+    } else {
+      replyText = '🌧️ **Post-Rainfield Care Advisory (ICAR Agromet Advisory):**\n\n• Immediately clear drainage furrows to let pooled water drain out.\n• As soon as leaves dry, apply a contact protective fungicide like Copper Oxychloride @ 2.5 g/L or Mancozeb @ 2.0 g/L.\n• Hold off top-dressing nitrogen until root zone aerates.';
+      followups = ['Which fungicide is safest after rain?', 'How to prevent root rot?'];
+    }
+  } else if (q.includes('yellow') || q.includes('पीली') || q.includes('पीला')) {
+    title = 'Foliage Chlorosis Management';
+    url = 'https://iari.res.in';
+    if (language === 'hi') {
+      replyText = '🍃 **पत्तियों का पीला पड़ना (क्लोरोसिस) — समाधान (ICAR सलाह):**\n\n1. **निचली पत्तियां पीली:** नाइट्रोजन की कमी दर्शाता है। एनपीके 19:19:19 @ 5 ग्राम/लीटर का पर्णीय स्प्रे करें।\n2. **जलभराव:** जड़ें दम घुटने से पत्तियां पीली पड़ती हैं; खेत से पानी निकालें।\n3. **ऊपरी नई पत्तियां पीली:** जिंक या लोहे की कमी हो सकती है; चिलेटेड जिंक @ 1 ग्राम/लीटर स्प्रे करें।';
+      followups = ['एनपीके 19:19:19 का स्प्रे कैसे करें?', 'जिंक की कमी कैसे ठीक करें?'];
+    } else {
+      replyText = '🍃 **Yellowing Leaves (Chlorosis) Diagnosis (ICAR Guidelines):**\n\n1. **Basal lower leaves yellow:** Nitrogen deficiency; apply foliar NPK 19:19:19 @ 5.0 g/L.\n2. **Waterlogged soil:** Roots lack oxygen; open drainage furrows immediately.\n3. **Top young leaves yellow:** Micronutrient deficiency; spray Chelated Zinc (Zn-EDTA 12%) @ 1.0 g/L.';
+      followups = ['How to apply NPK 19:19:19?', 'How to treat zinc deficiency?'];
+    }
+  } else if (q.includes('pest') || q.includes('insect') || q.includes('keeda') || q.includes('कीट') || q.includes('कीड़ा') || q.includes('दवा')) {
+    title = 'Integrated Pest Management Protocol';
+    url = 'https://ncipm.icar.gov.in';
+    if (language === 'hi') {
+      replyText = '🐛 **कीट नियंत्रण एवं दवा की सही खुराक (ICAR सलाह):**\n\n• **रस चूसक कीड़े (माहू, थ्रिप्स, सफेद मक्खी):** इमिडाक्लोप्रिड 17.8% SL @ 0.5 मिली/लीटर या नीम तेल 10,000 ppm @ 3 मिली/लीटर स्प्रे करें।\n• **सुंडी व छेदक कीट:** इमामेक्टिन बेंजोएट 5% SG @ 0.5 ग्राम/लीटर का छिड़काव करें।';
+      followups = ['दवा छिड़कते समय क्या सावधानियां रखें?', 'नीम तेल किस-किस कीड़े पर काम करता है?'];
+    } else {
+      replyText = '🐛 **Pest Management & Chemical Dosage (ICAR Advisory):**\n\n• **Sucking Pests (Aphids, Thrips, Whiteflies):** Spray Imidacloprid 17.8% SL @ 0.5 ml/L or Neem oil 10,000 ppm @ 3 ml/L.\n• **Caterpillars & Borers:** Apply Emamectin Benzoate 5% SG @ 0.5 g/L.';
+      followups = ['What safety precautions are needed during spraying?', 'Which pests does Neem oil repel?'];
+    }
+  } else if (q.includes('organic') || q.includes('jaivik') || q.includes('जैविक') || q.includes('neem')) {
+    title = 'Organic Farming & Bio-pesticides';
+    url = 'https://icar.org.in';
+    if (language === 'hi') {
+      replyText = '🌿 **जैविक फसल सुरक्षा उपाय (ICAR जैविक कृषि सलाह):**\n\n• **नीम का तेल:** 10,000 ppm @ 3 मिली/लीटर पानी में मिलाकर स्प्रे करें।\n• **ट्राइकोडर्मा विरिडी:** जड़ सड़न व फफूंद से बचाव के लिए 5 ग्राम प्रति किग्रा बीज उपचारित करें।\n• **जीवामृत:** मिट्टी की उर्वरता और सूक्ष्मजीवों को बढ़ाने के लिए सिंचाई के साथ दें।';
+      followups = ['ट्राइकोडर्मा से बीज उपचार कैसे करें?', 'जीवामृत कैसे बनाएं?'];
+    } else {
+      replyText = '🌿 **Organic Crop Protection (ICAR Guidelines):**\n\n• **Neem Oil 10,000 ppm:** Spray @ 3 ml/L mixed with mild surfactant against sucking insects.\n• **Trichoderma viride:** Use @ 5 g/kg seed treatment against soil-borne pathogens.\n• **Jeevamrut:** Apply with irrigation water to enrich beneficial soil microbes.';
+      followups = ['How to prepare Trichoderma seed treatment?', 'How to make Jeevamrut?'];
+    }
+  } else {
+    title = 'AgriSathi AI Agricultural Companion';
+    url = 'https://icar.org.in';
+    if (language === 'hi') {
+      replyText = '🙏 **नमस्ते! मैं आपका एग्रीसाथी कृषि सहायक हूँ।**\n\nआप अपनी फसल (टमाटर, आलू, धान, कपास, मिर्च, सोयाबीन, गेहूं आदि) की बीमारी, कीड़े, खाद, दवा या मौसम संबंधी प्रश्न पूछ सकते हैं या पत्ती की फोटो स्कैन कर सकते हैं।\n\n👉 **बताएं:** आपकी फसल कौन सी है और क्या समस्या आ रही है?';
+      followups = ['मिर्च में पत्ती मरोड़ का इलाज', 'कपास में गुलाबी सुंडी का नियंत्रण', 'धान में झोंका रोग का उपचार'];
+    } else {
+      replyText = '🙏 **Hello! I am your AgriSathi agricultural companion.**\n\nI provide verified ICAR/KVK guidance on crop diseases, pest controls, fertilizers, and weather advisories across Tomato, Potato, Rice, Cotton, Chilli, Soybean, Wheat, and more.\n\n👉 **How can I help:** Which crop are you growing and what symptoms have you observed?';
+      followups = ['How to cure chilli leaf curl?', 'How to control cotton pink bollworm?', 'Rice blast disease treatment'];
+    }
+  }
+
+  return {
+    id: Date.now(),
+    session_id: sessionId,
+    sender: 'assistant',
+    text: replyText,
+    sources: [{ title, organization: 'ICAR - Indian Council of Agricultural Research', url }],
+    suggested_followups: followups,
+    created_at: new Date().toISOString()
+  };
+}
+
 export const api = {
   // Demo Login
   demoLogin: async () => {
@@ -420,6 +540,7 @@ export const api = {
     return { status: 'Feedback saved' };
   },
 
+
   // Chat
   sendMessage: async (text: string, language: string = 'en', sessionId?: number): Promise<ChatMessage> => {
     try {
@@ -433,39 +554,33 @@ export const api = {
       // Fallback
     }
 
-    return {
-      id: Date.now(),
-      session_id: sessionId || 1,
-      sender: 'assistant',
-      text: language === 'hi'
-        ? 'पत्तियों का पीला पड़ना मुख्यतः नाइट्रोजन की कमी या अतिरिक्त नमी के कारण होता है। खेत में जल निकासी नालियां खोलें और 19:19:19 घुलनशील खाद (5 ग्राम/लीटर) का छिड़काव करें।'
-        : 'Yellowing leaves usually indicate either nitrogen deficiency or excess moisture/waterlogging. Ensure clear drainage and spray foliar NPK 19:19:19 at 5g/L.',
-      sources: [
-        {
-          title: 'ICAR Crop Care Guidelines',
-          organization: 'Indian Council of Agricultural Research',
-          url: 'https://icar.org.in'
-        }
-      ],
-      suggested_followups: language === 'hi'
-        ? ['जैविक उपचार क्या है?', 'कितने दिनों में सुधार होगा?']
-        : ['What organic remedy works best?', 'When will symptoms clear?'],
-      created_at: new Date().toISOString()
-    };
+    return getSmartOfflineAssistantReply(text, language, sessionId || 1);
   },
 
   // Weather
-  getWeather: async (location?: string): Promise<WeatherData> => {
+  getWeather: async (locationOrOptions?: string | { location?: string; lat?: number; lon?: number }): Promise<WeatherData> => {
     try {
-      const params = location ? `?location=${encodeURIComponent(location)}` : '';
-      const res = await fetch(`${API_BASE}/weather${params}`);
+      const searchParams = new URLSearchParams();
+      if (typeof locationOrOptions === 'string') {
+        if (locationOrOptions) searchParams.append('location', locationOrOptions);
+      } else if (locationOrOptions) {
+        if (locationOrOptions.location) searchParams.append('location', locationOrOptions.location);
+        if (locationOrOptions.lat !== undefined) searchParams.append('lat', locationOrOptions.lat.toString());
+        if (locationOrOptions.lon !== undefined) searchParams.append('lon', locationOrOptions.lon.toString());
+      }
+      const qs = searchParams.toString() ? `?${searchParams.toString()}` : '';
+      const res = await fetch(`${API_BASE}/weather${qs}`);
       if (res.ok) return await res.json();
     } catch {
       // Fallback
     }
 
+    const locString = typeof locationOrOptions === 'string'
+      ? (locationOrOptions || 'Madhya Pradesh, India')
+      : (locationOrOptions?.location || 'Madhya Pradesh, India');
+
     return {
-      location: location || 'Madhya Pradesh, India',
+      location: locString,
       temperature: 28.5,
       humidity: 82.0,
       rain_probability: 65.0,

@@ -104,6 +104,8 @@ class WeatherResponse(BaseModel):
     forecast_data: List[Dict[str, Any]] = []
     disease_risk_alert: Optional[str] = None
     disease_risk_alert_hi: Optional[str] = None
+    is_live: Optional[bool] = False
+    api_status: Optional[str] = None
 
 class ExpertReviewCreate(BaseModel):
     diagnosis_id: int

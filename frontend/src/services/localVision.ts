@@ -639,6 +639,47 @@ export const LOCAL_DISEASE_PROFILES: Record<string, LocalDiagnosisProfile> = {
         url: 'https://iimr.icar.gov.in'
       }
     ]
+  },
+
+  // 12. Not a plant leaf
+  not_a_leaf: {
+    crop: 'Unknown',
+    crop_hi: 'अज्ञात',
+    possible_disease: 'Not a Plant Leaf',
+    disease_name_hi: 'पत्ती नहीं पहचानी गई',
+    confidence: 0.0,
+    severity: 'Mild',
+    observed_symptoms: [
+      'The uploaded image does not appear to contain a plant leaf.',
+      'AgriSathi can only analyze crop leaf photos for disease detection.',
+      'Please upload a clear, close-up photo of an affected crop leaf.'
+    ],
+    evidence_reason: 'Image analysis indicates this photo does not contain plant leaf tissue. The color and texture patterns do not match any known crop leaf profile.',
+    differential_diagnosis: [],
+    immediate_actions: [
+      'Please photograph the affected leaf directly - hold the camera 15-20 cm from the leaf.',
+      'Ensure the leaf fills most of the frame.',
+      'Capture in natural daylight without flash.'
+    ],
+    immediate_actions_hi: [
+      'पत्ती को सीधे कैमरे से 15-20 सेमी दूर से फोटो लें।',
+      'पत्ती को फोटो के अधिकांश हिस्से में होना चाहिए।',
+      'प्राकृतिक रोशनी में फोटो लें, फ्लैश का उपयोग न करें।'
+    ],
+    prevention: [],
+    prevention_hi: [],
+    monitoring: [],
+    monitoring_hi: [],
+    warnings: [
+      'Only crop leaf images can be analyzed. Photos of soil, equipment, people, or sky cannot be diagnosed.'
+    ],
+    sources: [
+      {
+        title: 'AgriSathi User Guide',
+        organization: 'AgriSathi',
+        url: '#'
+      }
+    ]
   }
 };
 
@@ -706,6 +747,7 @@ export async function analyzeImageLocally(file: File, cropHint?: string): Promis
         let whitePowderCount = 0;
         let necrosisCount = 0;
         let greenCount = 0;
+        let foliageCount = 0;
 
         for (let i = 0; i < data.length; i += 4) {
           const r = data[i] / 255.0;
@@ -717,15 +759,16 @@ export async function analyzeImageLocally(file: File, cropHint?: string): Promis
           gSum += g;
           bSum += b;
 
+          const maxC = Math.max(r, g, b);
+          const minC = Math.min(r, g, b);
+          const sat = maxC > 0 ? (maxC - minC) / (maxC + 1e-5) : 0;
+
           // Chlorosis
           if (r > 0.45 && g > 0.42 && b < 0.38 && (r + g) / 2.0 - b > 0.15) {
             yellowCount++;
           }
 
           // Powder
-          const maxC = Math.max(r, g, b);
-          const minC = Math.min(r, g, b);
-          const sat = maxC > 0 ? (maxC - minC) / (maxC + 1e-5) : 0;
           if (lum > 0.55 && sat < 0.28) {
             whitePowderCount++;
           }
@@ -739,6 +782,23 @@ export async function analyzeImageLocally(file: File, cropHint?: string): Promis
           if (g > r * 1.1 && g > b * 1.15 && lum > 0.22 && lum < 0.8) {
             greenCount++;
           }
+
+          // HSV Hue calculation for plant foliage detection
+          const deltaC = maxC - minC + 1e-6;
+          let hue = 0;
+          if (maxC === r) {
+            hue = ((g - b) / deltaC) % 6;
+          } else if (maxC === g) {
+            hue = (b - r) / deltaC + 2;
+          } else {
+            hue = (r - g) / deltaC + 4;
+          }
+          hue = hue * 60;
+          if (hue < 0) hue += 360;
+
+          if (hue >= 40 && hue <= 165 && sat > 0.12 && maxC > 0.12) {
+            foliageCount++;
+          }
         }
 
         const rMean = rSum / totalPixels;
@@ -748,9 +808,18 @@ export async function analyzeImageLocally(file: File, cropHint?: string): Promis
         const powderRatio = whitePowderCount / totalPixels;
         const necrosisRatio = necrosisCount / totalPixels;
         const greenRatio = greenCount / totalPixels;
+        const foliageRatio = foliageCount / totalPixels;
+
+        URL.revokeObjectURL(objectUrl);
+
+        // Gate: reject non-leaf images
+        const isPlantLeaf = foliageRatio >= 0.06 || (powderRatio >= 0.20 && foliageRatio >= 0.025);
+        if (!isPlantLeaf) {
+          resolve(LOCAL_DISEASE_PROFILES.not_a_leaf);
+          return;
+        }
 
         const currentVector = [rMean, gMean, bMean, yellowRatio, powderRatio, necrosisRatio, greenRatio];
-        URL.revokeObjectURL(objectUrl);
 
         // If target crop was selected by farmer
         if (crop.includes('soybean')) {

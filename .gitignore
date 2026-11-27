@@ -21,10 +21,12 @@ backend/agrisathi.db
 backend/uploads/*
 !backend/uploads/.gitkeep
 
-# Environment variables
+# Environment variables & API keys
 .env
 .env.local
 *.env
+backend/.env
+backend/.env*
 
 # IDE & OS files
 .vscode/

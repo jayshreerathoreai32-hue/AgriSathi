@@ -131,6 +131,8 @@ export interface WeatherData {
   forecast_data: WeatherDay[];
   disease_risk_alert?: string;
   disease_risk_alert_hi?: string;
+  is_live?: boolean;
+  api_status?: string;
 }
 
 export interface ImageQualityResult {

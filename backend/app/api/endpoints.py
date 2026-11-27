@@ -133,8 +133,16 @@ async def diagnose_crop_image(
         disease_name_hi=diag_data.get("disease_name_hi"),
         confidence=diag_data["confidence"],
         severity=diag_data["severity"],
-        summary=f"Analysis indicates symptoms characteristic of {diag_data['possible_disease']}.",
-        summary_hi=f"विश्लेषण से पता चलता है कि यह {diag_data.get('disease_name_hi', diag_data['possible_disease'])} के लक्षण हैं।",
+        summary=(
+            "The uploaded photo does not appear to contain a plant leaf. Please upload a clear photo of an affected crop leaf."
+            if diag_data.get("possible_disease") == "Not a Plant Leaf"
+            else f"Analysis indicates symptoms characteristic of {diag_data['possible_disease']}."
+        ),
+        summary_hi=(
+            "अपलोड की गई तस्वीर में पौधे की पत्ती नहीं दिखती। कृपया फसल की प्रभावित पत्ती की स्पष्ट फोटो अपलोड करें।"
+            if diag_data.get("possible_disease") == "Not a Plant Leaf"
+            else f"विश्लेषण से पता चलता है कि यह {diag_data.get('disease_name_hi', diag_data['possible_disease'])} के लक्षण हैं।"
+        ),
         observed_symptoms=diag_data["observed_symptoms"],
         evidence_reason=diag_data["evidence_reason"],
         immediate_actions=diag_data["immediate_actions"],
@@ -356,8 +364,12 @@ def synthesize_speech(text: str = Form(...), language: str = Form("en")):
 
 # ----------------- WEATHER -----------------
 @router.get("/weather", response_model=WeatherResponse)
-def get_weather(location: str = "Madhya Pradesh, India"):
-    data = weather_service.get_current_weather(location=location)
+def get_weather(
+    location: Optional[str] = Query(None),
+    lat: Optional[float] = Query(None),
+    lon: Optional[float] = Query(None)
+):
+    data = weather_service.get_current_weather(location=location, lat=lat, lon=lon)
     return data
 
 # ----------------- FARMS -----------------
